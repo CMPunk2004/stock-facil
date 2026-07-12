@@ -1,24 +1,36 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import "./App.css";
 import ProductList from "./components/ProductList";
 import ProductForm from "./components/ProductForm";
 import FilterBar from "./components/FilterBar";
 import { productosIniciales, generarId, STOCK_BAJO_UMBRAL } from "./data/productosIniciales";
 
+const STORAGE_KEY = "stockfacil_productos";
+
+function cargarProductos() {
+  try {
+    const datos = localStorage.getItem(STORAGE_KEY);
+    return datos ? JSON.parse(datos) : productosIniciales;
+  } catch {
+    return productosIniciales;
+  }
+}
+
 export default function App() {
-  // --- Estado central de la aplicación ---
-  const [productos, setProductos] = useState(productosIniciales);
+  const [productos, setProductos] = useState(cargarProductos);
   const [busqueda, setBusqueda] = useState("");
   const [categoriaFiltro, setCategoriaFiltro] = useState("");
   const [soloStockBajo, setSoloStockBajo] = useState(false);
   const [productoEditando, setProductoEditando] = useState(null);
 
-  // --- Lógica derivada (separada de la interfaz) ---
+  // Guardar en localStorage cada vez que cambian los productos
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(productos));
+  }, [productos]);
+
   const productosFiltrados = useMemo(() => {
     return productos.filter((p) => {
-      const coincideTexto = p.nombre
-        .toLowerCase()
-        .includes(busqueda.toLowerCase());
+      const coincideTexto = p.nombre.toLowerCase().includes(busqueda.toLowerCase());
       const coincideCategoria = !categoriaFiltro || p.categoria === categoriaFiltro;
       const coincideStock = !soloStockBajo || p.stock <= STOCK_BAJO_UMBRAL;
       return coincideTexto && coincideCategoria && coincideStock;
@@ -30,7 +42,6 @@ export default function App() {
     [productos]
   );
 
-  // --- Acciones CRUD (en memoria; persistencia llegará en próxima evaluación) ---
   function guardarProducto(datos) {
     if (productoEditando) {
       setProductos((prev) =>
@@ -82,7 +93,6 @@ export default function App() {
             soloStockBajo={soloStockBajo}
             setSoloStockBajo={setSoloStockBajo}
           />
-
           <ProductList
             productos={productosFiltrados}
             onEditar={setProductoEditando}
