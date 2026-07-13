@@ -1,72 +1,29 @@
-# Stock Fácil
+## Integración con API externa
 
-Aplicación SPA (React + Vite) para el control de inventario de un minimarket de barrio.
-Proyecto desarrollado para la Evaluación 3: Desarrollo Inicial de una SPA con React + Vite
-e Integración de IA.
-
-## Cliente y problemática
-
-- **Cliente:** Minimarket "Don Carlos" (ficticio), una tienda de barrio que vende productos
-  de primera necesidad (abarrotes, bebidas, snacks, aseo).
-- **Contexto:** Don Carlos administra su tienda de forma manual, anotando el stock en un
-  cuaderno.
-- **Problemática:** la falta de un sistema digital genera errores de stock, pérdida de tiempo
-  buscando información y dificultad para decidir qué reponer.
-- **Objetivo:** una SPA que permita visualizar el inventario, filtrarlo y administrarlo de
-  forma simple, dejando la base para futuras evaluaciones (persistencia, ventas, reportes).
-
-## Descripción de la solución
-
-"Stock Fácil" muestra el inventario del minimarket en tarjetas tipo etiqueta de precio,
-permite **crear, consultar, modificar y eliminar** productos (en memoria, sin persistencia
-todavía), y filtrar por nombre, categoría o productos con stock bajo.
-
-## Funcionalidades propuestas
-
-- Agregar nuevos productos (nombre, categoría, stock, precio).
-- Editar productos existentes.
-- Eliminar productos.
-- Buscar productos por nombre.
-- Filtrar por categoría.
-- Marcar y filtrar productos con stock bajo (umbral configurable).
-- (Futuro) Persistencia real de datos mediante una fuente de datos externa — ver
-  `docs/puntos-6-7.md`, sección 6.
-
-## Estructura del proyecto
-
-```
-stock-facil/
-├── src/
-│   ├── components/
-│   │   ├── ProductCard.jsx    # Tarjeta individual de producto
-│   │   ├── ProductList.jsx    # Grilla de productos
-│   │   ├── ProductForm.jsx    # Formulario crear/editar
-│   │   └── FilterBar.jsx      # Búsqueda y filtros
-│   ├── data/
-│   │   └── productosIniciales.js  # Datos de ejemplo y constantes
-│   ├── App.jsx                # Estado central y composición
-│   ├── App.css                # Identidad visual
-│   ├── index.css              # Reset base
-│   └── main.jsx                # Punto de entrada
-├── docs/
-│   └── puntos-6-7.md          # Planificación de integración externa y uso de IA
-└── index.html
-```
+Se integró la API pública **Open Food Facts** (`https://world.openfoodfacts.org`) mediante
+solicitudes HTTP con `fetch`. Permite buscar productos reales por nombre y agregarlos
+directamente al inventario. Se implementó manejo de errores para conexión fallida y
+búsquedas sin resultados.
 
 ## Evidencia del uso de IA
 
-Ver el detalle completo (prompts, recomendaciones, ajustes y decisiones) en
-[`docs/puntos-6-7.md`](./docs/puntos-6-7.md), sección 7.
+Se utilizó Claude (Anthropic) como apoyo durante todo el desarrollo. Los prompts,
+recomendaciones, ajustes y decisiones están documentados en
+[`docs/puntos-6-7.md`](./docs/puntos-6-7.md).
+
+**Evaluación 4 — prompts principales utilizados:**
+- Solicitud de implementar localStorage para persistencia de datos.
+- Solicitud de agregar validaciones al formulario (nombre, stock, precio).
+- Solicitud de integrar una API externa para búsqueda de productos reales.
+- Decisión propia: elegir Open Food Facts por ser pública, gratuita y relevante al contexto
+  del minimarket.
 
 ## Explicación general del avance realizado
 
-En esta evaluación se definió el cliente y la problemática, se creó el proyecto base con
-React + Vite, se construyeron los componentes reutilizables (`ProductCard`, `ProductList`,
-`ProductForm`, `FilterBar`), se implementó el manejo de estado con Hooks (`useState`,
-`useMemo`) para controlar formularios, filtros y datos dinámicos, y se dejó funcionando un
-CRUD completo **en memoria** (sin persistencia todavía, tal como corresponde a esta etapa).
-También se planificó cómo y por qué la aplicación necesitará conectarse a una fuente de datos
-externa en evaluaciones futuras.
+En la Evaluación 3 se construyó la base del proyecto (componentes, estado, CRUD en memoria).
+En la Evaluación 4 se agregó persistencia real con localStorage, validaciones completas en
+el formulario, integración con la API externa Open Food Facts mediante fetch HTTP, y manejo
+de errores ante fallos de conexión o búsquedas sin resultados.
 
 ## Cómo correr el proyecto
 
@@ -80,3 +37,5 @@ npm run dev
 - React 19
 - Vite
 - CSS puro (sin librerías de UI)
+- localStorage para persistencia
+- Open Food Facts API para información externa
