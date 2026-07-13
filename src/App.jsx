@@ -3,6 +3,7 @@ import "./App.css";
 import ProductList from "./components/ProductList";
 import ProductForm from "./components/ProductForm";
 import FilterBar from "./components/FilterBar";
+import BuscadorAPI from "./components/BuscadorAPI";
 import { productosIniciales, generarId, STOCK_BAJO_UMBRAL } from "./data/productosIniciales";
 
 const STORAGE_KEY = "stockfacil_productos";
@@ -23,7 +24,6 @@ export default function App() {
   const [soloStockBajo, setSoloStockBajo] = useState(false);
   const [productoEditando, setProductoEditando] = useState(null);
 
-  // Guardar en localStorage cada vez que cambian los productos
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(productos));
   }, [productos]);
@@ -58,6 +58,10 @@ export default function App() {
     if (productoEditando?.id === id) setProductoEditando(null);
   }
 
+  function agregarDesdeAPI(producto) {
+    setProductos((prev) => [...prev, { ...producto, id: generarId() }]);
+  }
+
   return (
     <div className="app">
       <header className="app__header">
@@ -82,6 +86,9 @@ export default function App() {
             onGuardar={guardarProducto}
             onCancelar={() => setProductoEditando(null)}
           />
+          <div style={{ marginTop: "24px" }}>
+            <BuscadorAPI onAgregar={agregarDesdeAPI} />
+          </div>
         </section>
 
         <section className="app__columna-lista">
