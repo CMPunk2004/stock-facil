@@ -332,3 +332,50 @@
   font-weight: 500;
   margin-top: 2px;
 }
+
+/* ---------- Buscador API ---------- */
+
+.buscador-api {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.buscador-api__descripcion {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  margin: 0 0 14px;
+}
+
+.buscador-api__fila {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.buscador-api__error {
+  color: var(--color-brick);
+  font-size: 0.85rem;
+  margin: 0 0 10px;
+}
+
+.buscador-api__resultados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buscador-api__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+}
